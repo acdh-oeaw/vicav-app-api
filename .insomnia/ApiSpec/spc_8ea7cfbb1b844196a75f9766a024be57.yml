@@ -1,7 +1,7 @@
 _id: spc_8ea7cfbb1b844196a75f9766a024be57
 type: ApiSpec
 parentId: wrk_6915256f54c24d51aa934588fd7b49ff
-modified: 1796582307937
+modified: 1796585762494
 created: 1675182326019
 fileName: Current Vicav API 1.0.0
 contents: >-
@@ -11408,25 +11408,12 @@ contents: >-
             required:
               - $
               - '@type'
+          construction_gram:
+            $ref: '#/components/schemas/construction_gram'
           construction_grams:
-            type: object
-            properties:
-              '@type':
-                const: construction
-              '@space':
-                const: preserve
-              '@lang':
-                type: string
-                examples:
-                  - ar-Latn
-              '$$':
-                type: array
-                items:
-                  oneOf:
-                  - $ref: '#/components/schemas/oRef_ref'
-                  - $ref: '#/components/schemas/constrPart_seg'
-                  - $ref: '#/components/schemas/XmlTextNode'
-                  additionalProperties: false
+            type: array
+            items:
+             $ref: '#/components/schemas/construction_gram'
           collocate_gram:
             type: object
             properties:
@@ -11448,6 +11435,25 @@ contents: >-
               - $
               - '@type'
         additionalProperties: false
+      construction_gram:
+        type: object
+        properties:
+          '@type':
+            const: construction
+          '@space':
+            const: preserve
+          '@lang':
+            type: string
+            examples:
+              - ar-Latn
+          '$$':
+            type: array
+            items:
+              oneOf:
+              - $ref: '#/components/schemas/oRef_ref'
+              - $ref: '#/components/schemas/constrPart_seg'
+              - $ref: '#/components/schemas/XmlTextNode'
+              additionalProperties: false
       oRef_ref:
         type: object
         properties:
