@@ -1,7 +1,7 @@
 _id: spc_8ea7cfbb1b844196a75f9766a024be57
 type: ApiSpec
 parentId: wrk_6915256f54c24d51aa934588fd7b49ff
-modified: 1794326502767
+modified: 1796581929017
 created: 1675182326019
 fileName: Current Vicav API 1.0.0
 contents: >-
@@ -11409,65 +11409,24 @@ contents: >-
               - $
               - '@type'
           construction_grams:
-            type: array
-            items:
-              type: array
-              items:
-                type: object
-                properties:
-                  '@lang':
-                    type: string
-                    examples:
-                      - ar-Latn
-                  oRef_ref:
-                    type: object
-                    properties:
-                      '@valueDatcat':
-                        type: string
-                        examples:
-                          - '#imperative'
-                      '@type':
-                        const: oRef
-                    additionalProperties: false
-                    required:
-                      - '@type'
-                  constrPart_seg:
-                    type: object
-                    properties:
-                      '@valueDatcat':
-                        type: string
-                        examples:
-                          - '#imperative'
-                          - '#imperfective'
-                          - '#imperfectiveVerb'
-                          - '#nominal'
-                          - '#noun'
-                          - '#persSuffix'
-                          - '#pronSuffix'
-                          - '#timeExpression'
-                        pattern: ^#
-                      '@type':
-                        const: constrPart
-                      $:
-                        type: string
-                        examples:
-                          - -l
-                    additionalProperties: false
-                    required:
-                      - '@type'
-                  '@type':
-                    const: construction
-                  $:
-                    type: string
-                    examples:
-                      - '-'
-                      - -hu ʕalā
-                      - -l-
-                      - an
-                      - li-
-                      - ma-
-                      -  
-                additionalProperties: false
+            type: object
+            properties:
+              '@type':
+                const: construction
+              '@space':
+                const: preserve
+              '@lang':
+                type: string
+                examples:
+                  - ar-Latn
+              '$$':
+                type: array
+                items:
+                  oneOf:
+                  - $ref: '#/components/schemas/oRef_ref'
+                  - $ref: '#/components/schemas/constrPart_seg'
+                  - $ref: '#/components/schemas/XmlTextNode'
+                  additionalProperties: false
           collocate_gram:
             type: object
             properties:
@@ -11487,6 +11446,50 @@ contents: >-
             additionalProperties: false
             required:
               - $
+              - '@type'
+        additionalProperties: false
+      oRef_ref:
+        type: object
+        properties:
+          oRef_ref:
+            type: object
+            properties:
+              '@type':
+                const: oRef
+              '@valueDatcat':
+                type: string
+                examples:
+                  - '#imperative'
+            additionalProperties: false
+            required:
+              - '@type'
+        additionalProperties: false
+      constrPart_seg:
+        type: object
+        properties:
+          constrPart_seg:
+            type: object
+            properties:
+              '@type':
+                const: constrPart
+              '@valueDatcat':
+                type: string
+                examples:
+                  - '#imperative'
+                  - '#imperfective'
+                  - '#imperfectiveVerb'
+                  - '#nominal'
+                  - '#noun'
+                  - '#persSuffix'
+                  - '#pronSuffix'
+                  - '#timeExpression'
+                pattern: ^#
+              $:
+                type: string
+                examples:
+                  - -l
+            additionalProperties: false
+            required:
               - '@type'
         additionalProperties: false
       domain_usg:
