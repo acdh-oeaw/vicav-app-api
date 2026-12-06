@@ -11399,25 +11399,12 @@ components:
           required:
             - $
             - '@type'
+        construction_gram:
+          $ref: '#/components/schemas/construction_gram'
         construction_grams:
-          type: object
-          properties:
-            '@type':
-              const: construction
-            '@space':
-              const: preserve
-            '@lang':
-              type: string
-              examples:
-                - ar-Latn
-            '$$':
-              type: array
-              items:
-                oneOf:
-                - $ref: '#/components/schemas/oRef_ref'
-                - $ref: '#/components/schemas/constrPart_seg'
-                - $ref: '#/components/schemas/XmlTextNode'
-                additionalProperties: false
+          type: array
+          items:
+           $ref: '#/components/schemas/construction_gram'
         collocate_gram:
           type: object
           properties:
@@ -11439,6 +11426,25 @@ components:
             - $
             - '@type'
       additionalProperties: false
+    construction_gram:
+      type: object
+      properties:
+        '@type':
+          const: construction
+        '@space':
+          const: preserve
+        '@lang':
+          type: string
+          examples:
+            - ar-Latn
+        '$$':
+          type: array
+          items:
+            oneOf:
+            - $ref: '#/components/schemas/oRef_ref'
+            - $ref: '#/components/schemas/constrPart_seg'
+            - $ref: '#/components/schemas/XmlTextNode'
+            additionalProperties: false
     oRef_ref:
       type: object
       properties:
