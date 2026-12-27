@@ -12572,9 +12572,17 @@
             "description": "One of 'entry', 'cit', ..."
           },
           "entry": {
-            "oneOf": [
+            "anyOf": [
               {
-                "$ref": "#/components/schemas/DictEntry"
+                "type": "object",
+                "required": [
+                  "entry"
+                ],
+                "properties": {
+                  "entry": {
+                    "$ref": "#/components/schemas/DictEntry"
+                  }
+                }
               },
               {
                 "$ref": "#/components/schemas/DictExample"

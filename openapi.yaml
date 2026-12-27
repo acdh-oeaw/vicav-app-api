@@ -10600,8 +10600,13 @@ components:
             - header
           description: One of 'entry', 'cit', ...
         entry:
-          oneOf:
-           - $ref: '#/components/schemas/DictEntry'
+          anyOf:
+           - type: object
+             required:
+              - entry
+             properties:
+               entry:
+                 $ref: '#/components/schemas/DictEntry'
            - $ref: '#/components/schemas/DictExample'
            - $ref: '#/components/schemas/DictHeader'
            - type: string
